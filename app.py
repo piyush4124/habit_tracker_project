@@ -5,7 +5,6 @@ from datetime import date, datetime, timedelta
 FILENAME = "habits.json"
 
 def get_habits():
-    # just return empty list if file doesn't exist or is corrupted
     if os.path.exists(FILENAME):
         with open(FILENAME, 'r') as f:
             try:
@@ -64,14 +63,12 @@ def run():
             if not habits:
                 print("no habits yet")
             for i, h in enumerate(habits):
-                # print(h) # debug
                 print(f"{i+1}. {h['name']} (streak: {calc_streak(h['dates'])})")
                 
         elif ans == '3':
             for i, h in enumerate(habits):
                 print(f"{i+1}. {h['name']}")
             
-            # Note: this will crash if user types a letter instead of a number, but whatever
             idx = int(input("which one? ")) - 1
             
             if 0 <= idx < len(habits):
